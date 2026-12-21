@@ -13,6 +13,22 @@ export function StickyNav({ locale = "en", alwaysSolid = false }: { locale?: "en
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const languageLink = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    const sync = () => {
+      const { pathname, search, hash } = window.location;
+      const path = pathname.replace(/\/$/, "");
+      const next = locale === "ar"
+        ? path.slice(3) || "/"
+        : "/ar" + path;
+      if (languageLink.current) languageLink.current.href =
+        path === "/about" ? "/ar#about" :
+        path === "/ar" && hash === "#about" ? "/about" : next + search + hash;
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [locale]);
   const copy = content[locale];
   const isArabic = locale === "ar";
   const anchorRoot = alwaysSolid ? (isArabic ? "/ar" : "/") : "";
@@ -52,17 +68,15 @@ export function StickyNav({ locale = "en", alwaysSolid = false }: { locale?: "en
   }}>
     <a className="scroll-nav-brand" href={alwaysSolid ? (isArabic ? "/ar" : "/") : "#home"} aria-label="PMTE home" onClick={() => setMenuOpen(false)}><img src="/assets/logo/pmte-logo-primary.png" alt="PMTE demolition company Abu Dhabi logo" /></a>
     <button ref={toggleRef} className="scroll-nav-toggle" type="button" aria-expanded={menuOpen} aria-controls="scrollNavLinks" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X /> : <Menu />}<span className="sr-only">{isArabic ? (menuOpen ? "إغلاق القائمة" : "فتح القائمة") : (menuOpen ? "Close navigation" : "Open navigation")}</span></button>
-    <nav className={menuOpen ? "is-open" : ""} id="scrollNavLinks" aria-label="PMTE navigation" onClick={(event) => {
-      if (event.target instanceof Element && event.target.closest("a")) setMenuOpen(false);
-    }}>
-      <a href={`${anchorRoot}#home`}><Home />{copy.home}</a>
-      <a href={isArabic ? `${anchorRoot}#about` : "/about"}><Building2 />{copy.about}</a>
-      <a href={`${anchorRoot}#services`}><HardHat />{copy.services}</a>
-      <a href={`${anchorRoot}#projects`}><Building2 />{copy.projects}</a>
-      <a href={isArabic ? "/ar/gallery" : "/gallery"}><Images />{copy.gallery}</a>
-      <a href={`${anchorRoot}#credentials`}><BadgeCheck />{copy.credentials}</a>
-      <a className="scroll-nav-language" href={isArabic ? "/" : "/ar"} lang={isArabic ? "en" : "ar"} dir={isArabic ? "ltr" : "rtl"}>{copy.language}</a>
-      <a className="scroll-nav-contact" href={`${anchorRoot}#contact`}>{copy.contact}</a>
+    <nav className={menuOpen ? "is-open" : ""} id="scrollNavLinks" aria-label={isArabic ? "التنقل" : "PMTE navigation"}>
+      <a onClick={() => setMenuOpen(false)} href={`${anchorRoot}#home`}><Home />{copy.home}</a>
+      <a onClick={() => setMenuOpen(false)} href={isArabic ? `${anchorRoot}#about` : "/about"}><Building2 />{copy.about}</a>
+      <a onClick={() => setMenuOpen(false)} href={`${anchorRoot}#services`}><HardHat />{copy.services}</a>
+      <a onClick={() => setMenuOpen(false)} href={`${anchorRoot}#projects`}><Building2 />{copy.projects}</a>
+      <a onClick={() => setMenuOpen(false)} href={isArabic ? "/ar/gallery" : "/gallery"}><Images />{copy.gallery}</a>
+      <a onClick={() => setMenuOpen(false)} href={`${anchorRoot}#credentials`}><BadgeCheck />{copy.credentials}</a>
+      <a onClick={() => setMenuOpen(false)} ref={languageLink} className="scroll-nav-language" href={isArabic ? "/" : "/ar"} lang={isArabic ? "en" : "ar"} dir={isArabic ? "ltr" : "rtl"}>{copy.language}</a>
+      <a onClick={() => setMenuOpen(false)} className="scroll-nav-contact" href={`${anchorRoot}#contact`}>{copy.contact}</a>
     </nav>
   </header>;
 }

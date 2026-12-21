@@ -1,0 +1,114 @@
+.piling-gallery {
+  margin-block: 32px 24px;
+  scroll-margin-top: 90px;
+  text-align: start;
+}
+.piling-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.piling-gallery h2 {
+  margin: 0 0 16px;
+  border-inline-start: 4px solid var(--red);
+  padding-inline-start: 12px;
+  font-size: clamp(20px, 2.2vw, 32px);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.piling-controls bdi {
+  margin-inline: 6px;
+  font: 600 12px var(--font-geist-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+:is(.piling-gallery, .piling-dialog) button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+}
+:is(.piling-gallery, .piling-dialog) button:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+:is(.piling-gallery, .piling-dialog) svg { width: 19px; height: 19px; }
+.piling-controls button:hover, .piling-dialog .piling-close:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+.piling-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.piling-grid button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  border: 0;
+  color: white;
+  cursor: zoom-in;
+}
+.piling-grid img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.piling-grid svg {
+  position: absolute;
+  bottom: 12px;
+  inset-inline-end: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 9px;
+  background: rgba(21,21,21,.76);
+}
+.piling-grid button:hover svg { background: var(--red); }
+.piling-dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 64px 12px 16px;
+  border: none;
+  color: white;
+  background: var(--ink);
+  touch-action: pan-y pinch-zoom;
+}
+.piling-dialog[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 12px;
+}
+body:has(.piling-dialog[open]) { overflow: hidden; }
+.piling-dialog img { width: 100%; height: 100%; object-fit: contain; }
+.piling-dialog .piling-close { position: absolute; top: 10px; inset-inline-end: 12px; }
+.piling-unavailable { align-self: center; font-size: 14px; }
+@media (max-width: 1100px) {
+  .piling-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .piling-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .piling-grid svg { bottom: 6px; inset-inline-end: 6px; padding: 6px; width: 28px; height: 28px; }
+}
+@media print {
+  .piling-grid svg, .piling-dialog { display: none; }
+  .piling-grid button { break-inside: avoid; }
+}
+
+.piling-controls button { flex-shrink: 0; }
+.piling-controls bdi { white-space: nowrap; }
+.piling-controls strong { font-size: 14px; margin-inline-end: 10px; }
